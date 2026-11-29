@@ -15,12 +15,12 @@
     ],
     "homepage": "https://github.com/masmerise/matchmaking-for-laravel",
     "require": {
-        "php": "~8.5"
+        "php": "~8.6"
     },
     "require-dev": {
-        "larastan/larastan": "^3.9.3",
-        "laravel/pint": "^1.29",
-        "orchestra/testbench": "^11.0"
+        "larastan/larastan": "^3.15",
+        "laravel/pint": "^1.32.3",
+        "orchestra/testbench": "^11.3"
     },
     "minimum-stability": "dev",
     "prefer-stable": true,
