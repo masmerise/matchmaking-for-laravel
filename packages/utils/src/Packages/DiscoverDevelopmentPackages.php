@@ -4,6 +4,7 @@ namespace Masmerise\Matchmaking\Utility\Packages;
 
 use Illuminate\Console\Command;
 use Illuminate\Filesystem\Filesystem;
+use Masmerise\Matchmaking\Packages\DevPackageManifest;
 use Symfony\Component\Console\Attribute\AsCommand;
 
 #[AsCommand(name: 'matchmaking:package:discover-dev', aliases: ['package:discover-dev'])]
