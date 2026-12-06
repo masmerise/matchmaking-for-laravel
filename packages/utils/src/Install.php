@@ -28,7 +28,6 @@ final class Install extends Command
         }
 
         $this->call('matchmaking:make:sidecar');
-        $this->call('matchmaking:restrict-package-discovery');
         $this->call('matchmaking:inject');
 
         $this->components->success('Matchmaking installed!');

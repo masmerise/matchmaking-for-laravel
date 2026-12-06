@@ -1,29 +1,19 @@
 <?php declare(strict_types=1);
 
-namespace Masmerise\Matchmaking\Utility\Packages;
+namespace Masmerise\Matchmaking\Packages;
 
 use Composer\InstalledVersions;
 use Illuminate\Filesystem\Filesystem;
+use Illuminate\Foundation\Application;
 use Illuminate\Foundation\PackageManifest;
 use Illuminate\Support\Collection;
 
 final class DevPackageManifest extends PackageManifest
 {
-    public static function create(Filesystem $files, string $basePath, string $manifestPath): self
+    /** Interfaces choose their own providers, so only dev packages may be discovered, whoever builds the manifest. */
+    public static function bind(Application $app): void
     {
-        return new self($files, $basePath, $manifestPath);
-    }
-
-    public function build(): self
-    {
-        parent::build();
-
-        return $this;
-    }
-
-    public function collect(): Collection
-    {
-        return Collection::make($this->getManifest());
+        $app->singleton(PackageManifest::class, static fn () => new self(new Filesystem(), $app->basePath(), $app->getCachedPackagesPath()));
     }
 
     protected function packagesToIgnore(): array

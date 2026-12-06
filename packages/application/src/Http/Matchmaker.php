@@ -3,12 +3,15 @@
 namespace Masmerise\Matchmaking\Http;
 
 use Illuminate\Foundation\Application;
+use Masmerise\Matchmaking\Packages\DevPackageManifest;
 
 final readonly class Matchmaker
 {
     /** @throws CouldNotConnectAnyInterface */
     public function bootstrap(Application $app): void
     {
+        DevPackageManifest::bind($app);
+
         $config = $app['config'];
         $request = $app['request'];
 
